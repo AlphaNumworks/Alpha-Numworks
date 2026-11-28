@@ -116,9 +116,11 @@ class Debug:
         tracemalloc.start()
         self._tracemalloc = tracemalloc
 
-    def show_info(self, app):
+    def show_info(self, app, update_ms, render_ms, worst_ms):
         if isinstance(app, App):
-            fps = str(round(1 / app.frame_duration))
+            fps = "--"
+            if app.frame_duration is not None and app.frame_duration > 0: # avoid division by 0 on first frame
+                fps = str(round(1 / app.frame_duration))
             kandinsky.draw_string(f"FPS: {fps}/{app.tickrate}", 0, 0, (0, 0, 0), (248, 252, 248), True)
 
             scene_label = f"Scene: {app.scenes.current().name}"
@@ -130,6 +132,9 @@ class Debug:
                 if total > 0:
                     gc_label = f"GC: {used}/{total} ({used * 100 // total}%)"
             kandinsky.draw_string(gc_label, 0, 24, (0, 0, 0), (248, 252, 248), True)
+
+            w_label = f"U:{update_ms:.1f}ms R:{render_ms:.1f}ms W:{"--" if worst_ms is None else f"{worst_ms:.1f}"}ms"
+            kandinsky.draw_string(w_label, 0, 36, (0, 0, 0), (248, 252, 248), True)
 
             self._scene_label_width = len(scene_label)
 
@@ -146,23 +151,47 @@ class App:
         self.frame_duration = None
 
     def run(self):
-        debugger = Debug()
-        previous_frame_start = None
+        debugger = Debug() if self.debug else None # evite d'initialiser une class si on en a pas besoin
+        p_frame = None
+        worst = 0.0
+        worst_shown = None
+        frames = 0
+
         while self.is_running:
             try:
-                ts = time.monotonic()
+                ts = time.perf_counter()
+                self.frame_duration = (
+                    ts - p_frame
+                    if p_frame is not None
+                    else 0.0
+                )
+                p_frame = ts
 
                 self.keyboard.update()
-                self.scenes.current().update(self)
+                scene = self.scenes.current()
+
+                t0 = time.perf_counter()
+                scene.update(self)
+                t1 = time.perf_counter()
+
                 scene = self.scenes.current()
                 scene.render()
+                t2 = time.perf_counter()
 
                 if self.debug:
-                    self.frame_duration = 1 if previous_frame_start is None else ts - previous_frame_start
-                    debugger.show_info(self)
-                previous_frame_start = ts
-
-                elapsed = time.monotonic() - ts
+                    if debugger is None:
+                        debugger = Debug()
+                    update_ms = (t1 - t0) * 1000 # U
+                    render_ms = (t2 - t1) * 1000 # R
+                    frame_ms = (t2 - t0) * 1000 # 
+                    worst = max(worst, frame_ms) # W
+                    frames += 1
+                    if frames >= 60:
+                        worst_shown = worst
+                        worst = 0.0
+                        frames = 0
+                    debugger.show_info(self, update_ms, render_ms, worst_shown)
+                elapsed = time.perf_counter() - ts
                 waiting = self.frame_time - elapsed
                 if waiting > 0:
                     time.sleep(waiting)
