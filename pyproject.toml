@@ -29,5 +29,6 @@ dependencies = [
 Homepage = "https://github.com/AlphaNumworks/Alpha-Numworks"
 Issues   = "https://github.com/AlphaNumworks/Alpha-Numworks/issues"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["alpha"]
+package-dir = { alpha = "src/alpha-numworks" }

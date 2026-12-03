@@ -30,7 +30,7 @@ class Keyboard:
 
 ## Event bus
 class Event:
-    def __init__(self, type: str | int, data: dict):
+    def __init__(self, type, data: dict):
         self.type = type
         self.data = data
         self.cancelled = False
