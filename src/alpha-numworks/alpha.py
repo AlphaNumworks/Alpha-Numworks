@@ -5,6 +5,11 @@ import kandinsky
 import time
 import tracemalloc
 
+if __package__:
+    from .sprites import draw_sprite, draw_sprites, list_sprites
+else:
+    from sprites import draw_sprite, draw_sprites, list_sprites
+
 ## Keyboard
 class Keyboard:
     def __init__(self, *keys):
