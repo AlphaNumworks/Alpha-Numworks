@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alpha-numworks"
-version = "1.0.0"
+version = "1.0.1"
 authors = [
-    {name = "AlphaNumworks"},
+    {name = "Gauthier Malfilatre"},
     {name = "Lucas Cialdella"}
 ]
 description = "PC bindings for the Alpha OS NumWorks Python module"
