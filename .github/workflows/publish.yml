@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
+      # FIXME: This isnt the right url ???
       url: https://pypi.org/alpha-numworks
     permissions:
         id-token: write
