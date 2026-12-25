@@ -57,7 +57,7 @@ class Scene:
         self._isDirty: bool = True
         self.name    : str  = type(self).__name__
 
-    def mark_dirty(self, evt) -> None:
+    def mark_dirty(self) -> None:
         """ evt just so I can subscribe events """
         self._isDirty = True
 
