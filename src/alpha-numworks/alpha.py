@@ -13,7 +13,7 @@ else:
 ## Keyboard
 class Keyboard:
     def __init__(self, *keys):
-        self.__press = {k: [False, False] for k in keys}
+        self.__press = {k: [False, False] for k in range(52 + 1)}
 
     def update(self):
         for k, s in self.__press.items():
@@ -25,19 +25,11 @@ class Keyboard:
     def release(self, key: int) -> bool:
         return not self.__press[key][1] and self.__press[key][0]
 
-    # def watch(self, *keys):
-    #     for key in keys:
-    #         self.__press[key] = [False, False]
-
-    # def unwatch(self, *keys):
-    #     for key in keys:
-    #         self.__press.pop(key)
-
 ## Event bus
 class Event:
     def __init__(self, type, data: dict):
-        self.type = type
-        self.data = data
+        self.type      = type
+        self.data      = data
         self.cancelled = False
 
 class EventBus:
@@ -57,13 +49,13 @@ class EventBus:
             fn(evt)
         return evt
 
-    # def clear(self):
-    #     self.__subs.clear()
+    def clear(self):
+        self.__subs.clear()
 
 class Scene:
     def __init__(self):
         self._isDirty: bool = True
-        self.name: str = type(self).__name__
+        self.name    : str  = type(self).__name__
 
     def mark_dirty(self, evt) -> None:
         """ evt just so I can subscribe events """
@@ -81,7 +73,7 @@ class Scene:
 
     def on_dispose(self, app: "App") -> None:
         # To override
-        app.bus.clear()
+        app.events.clear()
 
     def update(self, app: "App") -> None:
         # To override
@@ -145,12 +137,11 @@ class Debug:
 
 class App:
     def __init__(self, debug = False):
-        self.events       : EventBus  = EventBus()
+        self.events    : EventBus     = EventBus()
         self.keyboard  : Keyboard     = Keyboard(ion.KEY_OK, ion.KEY_LEFT, ion.KEY_RIGHT, ion.KEY_UP, ion.KEY_DOWN)
         self.scenes    : SceneManager = SceneManager()
         self.is_running: bool         = True
         self.debug: bool              = debug
-
         self.tickrate  : int   = 30
         self.frame_time: float = 1.0 / self.tickrate
         self.frame_duration = None
