@@ -24,7 +24,7 @@ jobs:
           python -m twine check --strict dist/*.whl
           python -m pip install dist/*.whl
           python -m pip check
-          python -I -c 'from importlib.util import find_spec; assert find_spec("alpha") is not None'
+          python -I -c 'from importlib.util import find_spec; assert find_spec("mage") is not None'
       - uses: actions/upload-artifact@v4
         with:
           name: wheel
@@ -37,7 +37,7 @@ jobs:
     environment:
       name: pypi
       # FIXME: This isnt the right url ???
-      url: https://pypi.org/alpha-numworks
+      url: https://pypi.org/p/alpha-numworks
     permissions:
         id-token: write
     steps:
