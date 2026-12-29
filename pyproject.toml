@@ -3,13 +3,13 @@ requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "alpha-numworks"
-version = "1.0.2"
+name = "mage-numworks"
+version = "1.1.0"
 authors = [
     {name = "Gauthier Malfilatre"},
     {name = "Lucas Cialdella"}
 ]
-description = "PC bindings for the Alpha OS NumWorks Python module"
+description = "PC bindings for the Alpha OS NumWorks' Mage Python module"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE*"]
@@ -26,9 +26,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AlphaNumworks/Alpha-Numworks"
-Issues   = "https://github.com/AlphaNumworks/Alpha-Numworks/issues"
+Homepage = "https://github.com/AlphaNumworks/Mage-Numworks"
+Issues   = "https://github.com/AlphaNumworks/Mage-Numworks/issues"
 
 [tool.setuptools]
-packages = ["alpha"]
-package-dir = { alpha = "src/alpha-numworks" }
+packages = ["mage"]
+package-dir = { mage = "src/alpha-numworks" }

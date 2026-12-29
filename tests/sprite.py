@@ -6,7 +6,7 @@ os.environ["KANDINSKY_ZOOM_RATIO"] = "3"
 test_dir = Path(__file__).resolve().parent
 alpha_dir = test_dir.parent / "src" / "alpha-numworks"
 sys.path.insert(0, str(alpha_dir))
-import alpha
+import mage as alpha
 
 
 class MainScene(alpha.Scene):

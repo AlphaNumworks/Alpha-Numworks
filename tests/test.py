@@ -5,7 +5,7 @@ from pathlib import Path
 
 alpha_dir = Path(__file__).resolve().parents[1] / "src" / "alpha-numworks"
 sys.path.insert(0, str(alpha_dir))
-import alpha
+import mage as alpha
 
 import ion
 from kandinsky import fill_rect
