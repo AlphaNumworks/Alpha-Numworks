@@ -31,4 +31,4 @@ Issues   = "https://github.com/AlphaNumworks/Mage-Numworks/issues"
 
 [tool.setuptools]
 packages = ["mage"]
-package-dir = { mage = "src/alpha-numworks" }
+package-dir = { mage = "src/mage-numworks" }
