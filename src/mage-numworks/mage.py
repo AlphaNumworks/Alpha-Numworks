@@ -54,7 +54,7 @@ class EventBus:
 
 class Scene:
     def __init__(self):
-        self._isDirty: bool = True
+        self._isDirty: bool = False
         self.name    : str  = type(self).__name__
 
     def mark_dirty(self) -> None:
@@ -69,7 +69,7 @@ class Scene:
 
     def on_start(self, app: "App") -> None:
         # To override
-        ...
+        self.mark_dirty()
 
     def on_dispose(self, app: "App") -> None:
         # To override
@@ -81,7 +81,7 @@ class Scene:
 
     def render(self) -> None:
         # To override
-        self._isDirty = False
+        self.mark_clean()
 
 class SceneManager:
     def __init__(self):

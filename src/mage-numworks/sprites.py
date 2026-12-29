@@ -12,9 +12,12 @@ def list_sprites():
     )
 
 
-def draw_sprite(name, x, y, /):
+def draw_sprite(name, x, y, scale: int = 0, /):
     if not isinstance(name, str):
         raise TypeError("sprite name must be a string")
+
+    if scale > 4: scale = 4
+
     filename = name + ".spr"
     path = Path(filename)
     if path.name != filename:
@@ -42,8 +45,7 @@ def draw_sprite(name, x, y, /):
             red = ((red * weight + (bg_red) * background_weight) >> 8)
             green = ((green * weight + (bg_green) * background_weight) >> 8)
             blue = ((blue * weight + (bg_blue) * background_weight) >> 8)
-        kandinsky.set_pixel(px, py, (red, green, blue))
-
+        kandinsky.fill_rect(px * scale, py * scale, scale, scale, (red, green, blue))
 
 def draw_sprites(sprites, /):
     for name, x, y in sprites:
