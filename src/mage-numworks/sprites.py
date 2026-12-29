@@ -17,6 +17,8 @@ def draw_sprite(name, x, y, scale: int = 0, /):
         raise TypeError("sprite name must be a string")
 
     if scale > 4: scale = 4
+    if scale < 1: scale = 1
+    scale = int(scale)
 
     filename = name + ".spr"
     path = Path(filename)
@@ -33,7 +35,7 @@ def draw_sprite(name, x, y, scale: int = 0, /):
             continue
 
         row, column = divmod(offset, SIZE)
-        px, py = x + column, y + row
+        px, py = x + column * scale, y + row * scale
         # https://github.com/AlphaNumworks/Alpha-Sprites/blob/de30056e42449013921b0a33bf456c67b7354fed/views/CanvaView.hpp#L32-L35
         red = ((p >> 6) * 85)
         green = (((p >> 4) & 3) * 85)
@@ -45,7 +47,7 @@ def draw_sprite(name, x, y, scale: int = 0, /):
             red = ((red * weight + (bg_red) * background_weight) >> 8)
             green = ((green * weight + (bg_green) * background_weight) >> 8)
             blue = ((blue * weight + (bg_blue) * background_weight) >> 8)
-        kandinsky.fill_rect(px * scale, py * scale, scale, scale, (red, green, blue))
+        kandinsky.fill_rect(px, py, scale, scale, (red, green, blue))
 
 def draw_sprites(sprites, /):
     for name, x, y in sprites:
