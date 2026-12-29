@@ -3,15 +3,15 @@ os.environ['KANDINSKY_ZOOM_RATIO'] = '3' # set the zoom ratio so the window is v
 import sys
 from pathlib import Path
 
-alpha_dir = Path(__file__).resolve().parents[1] / "src" / "alpha-numworks"
-sys.path.insert(0, str(alpha_dir))
-import mage as alpha
+mage_dir = Path(__file__).resolve().parents[1] / "src" / "mage-numworks"
+sys.path.insert(0, str(mage_dir))
+import mage
 
 import ion
 from kandinsky import fill_rect
 
 
-class MainScene(alpha.Scene):
+class MainScene(mage.Scene):
     WIDTH = 320 
     HEIGHT = 222
     SIZE = 50
@@ -55,6 +55,6 @@ class MainScene(alpha.Scene):
 
 
 if __name__ == "__main__":
-    app = alpha.App(True) # debug mode
+    app = mage.App(True) # debug mode
     app.scenes.push(MainScene())
     app.run()
