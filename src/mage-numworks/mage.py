@@ -141,6 +141,7 @@ class App:
         self.keyboard  : Keyboard     = Keyboard(ion.KEY_OK, ion.KEY_LEFT, ion.KEY_RIGHT, ion.KEY_UP, ion.KEY_DOWN)
         self.scenes    : SceneManager = SceneManager()
         self.is_running: bool         = True
+        self.context   : dict         = {}
         self.debug: bool              = debug
         self.tickrate  : int   = 30
         self.frame_time: float = 1.0 / self.tickrate
